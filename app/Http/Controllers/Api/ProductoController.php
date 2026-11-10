@@ -12,7 +12,7 @@ class ProductoController extends Controller
 {
     public function index()
     {
-        $productos = Producto::with('categoria')->get();
+        $productos = Producto::with('categoria', 'usuario')->get();
         return ProductoResource::collection($productos);
     }
 

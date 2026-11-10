@@ -49,4 +49,8 @@ class User extends Authenticatable
             'is_verified_student' => 'boolean',
         ];
     }
+    public function productos()
+{
+    return $this->hasMany(Producto::class, 'user_id');
+}
 }
