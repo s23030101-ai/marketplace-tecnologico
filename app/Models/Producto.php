@@ -27,7 +27,5 @@ protected $fillable = [
     {
         return $this->belongsTo(Categoria::class, 'category_id');
     }
-
-
     
 }

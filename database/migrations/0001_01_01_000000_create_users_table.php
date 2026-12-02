@@ -6,7 +6,6 @@ use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration
 {
-    
     public function up(): void
     {
         Schema::create('users', function (Blueprint $table) {
@@ -14,20 +13,11 @@ return new class extends Migration
             $table->string('name');
             $table->string('email')->unique();
             $table->timestamp('email_verified_at')->nullable();
-            
-        Schema::table('users', function (Blueprint $table) {
-    $table->string('control_number')->unique()->after('email');
-    $table->boolean('is_verified_student')->default(false)->after('control_number');
-    $table->string('verification_qr_code')->nullable()->after('is_verified_student');
-    $table->string('profile_photo')->nullable()->after('verification_qr_code');
-});
-
-            // Campos personalizados que estabas intentando añadir
-            $table->string('control_number')->unique()->nullable();
-            
             $table->string('password');
 
-            $table->enum('role', ['admin','buyer','seller'])->default('buyer');
+            // Campos personalizados y de rol
+            $table->string('control_number')->unique()->nullable();
+            $table->enum('role', ['admin', 'buyer', 'seller'])->default('buyer');
 
             // Datos de estudiante y verificación
             $table->string('student_credential_path')->nullable(); // Foto o PDF de la credencial

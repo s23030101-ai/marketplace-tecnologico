@@ -19,6 +19,9 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
+
+$this->call(RoleAndPermissionSeeder::class);
+
         // 1. Crear Usuario Administrador de prueba
         User::factory()->create([
             'name' => 'Admin Tec',
@@ -27,6 +30,8 @@ class DatabaseSeeder extends Seeder
             'role' => 'admin',
             'is_verified_student' => true,
         ]);
+
+
 
         // 2. Crear Vendedores con su perfil
         $sellers = User::factory()->count(5)->create([

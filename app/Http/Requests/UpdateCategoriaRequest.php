@@ -1,12 +1,11 @@
 <?php
 
 namespace App\Http\Requests;
-
 use Illuminate\Foundation\Http\FormRequest;
 
 class UpdateCategoriaRequest extends FormRequest
 {
-    public function authorize(): bool
+    public function authorize(): true
     {
         return true;
     }
@@ -16,8 +15,8 @@ class UpdateCategoriaRequest extends FormRequest
         $categoriaId = $this->route('categoria')->id ?? $this->route('categoria');
 
         return [
-            'nombre' => ['required', 'string', 'max:255', 'unique:categorias,nombre,' . $categoriaId],
-            'descripcion' => ['nullable', 'string'],
+            'name' => ['required', 'string', 'max:255', 'unique:categorias,name,' . $categoriaId],
+            'description' => ['nullable', 'string'],
         ];
     }
 }
