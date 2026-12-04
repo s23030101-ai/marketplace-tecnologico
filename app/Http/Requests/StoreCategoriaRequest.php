@@ -10,11 +10,13 @@ class StoreCategoriaRequest extends FormRequest
     {
         return true;
     }
-
     public function rules(): array
     {
         return [
             'name' => ['required', 'string', 'max:255', 'unique:categorias,name'],
+            'description' => ['nullable', 'string'],
+           'name' => ['required', 'string', 'max:255', 'unique:categorias,name'],
+            'slug' => ['required', 'string', 'max:255', 'unique:categorias,slug'],
             'description' => ['nullable', 'string'],
         ];
     }

@@ -1,35 +1,24 @@
 <?php
 
 namespace App\Http\Controllers;
-use App\Http\Controllers\Controller;
-use App\Models\User;
-use Illuminate\Http\Request;
 
-class VerificationController extends Controller
-{
-    public function verifyStudent($qrToken)
-    {
-        $user = User::where('verification_qr_code', $qrToken)->first();
+use OpenApi\Attributes as OA;
 
-        if (!$user) {
-            return response()->json([
-                'status' => 'error',
-                'message' => 'Usuario NO registrado o no perteneciente a la comunidad del Tec.'
-            ], 404);
-        }
-
-        return response()->json([
-            'status' => 'success',
-            'verified' => $user->is_verified_student,
-            'nombre' => $user->name,
-            'numero_control' => $user->control_number,
-            'carrera' => 'Ingeniería en Sistemas Computacionales', // O el campo de carrera
-            'mensaje' => 'Estudiante verificado activamente en la plataforma.'
-        ], 200);
-    }
-}
-
-
+#[OA\Info(
+    version: "1.0.0",
+    title: "API MarketPlace Tecno-Jaguares (Bazar Jaguazar)",
+    description: "Documentación interactiva de la API RESTful con autenticación Sanctum y RBAC para el ITSCH."
+)]
+#[OA\Server(
+    url: "http://127.0.0.1:8000",
+    description: "Servidor Local de Desarrollo"
+)]
+#[OA\SecurityScheme(
+    securityScheme: "sanctum",
+    type: "http",
+    scheme: "bearer",
+    bearerFormat: "Token"
+)]
 abstract class Controller
 {
     //
