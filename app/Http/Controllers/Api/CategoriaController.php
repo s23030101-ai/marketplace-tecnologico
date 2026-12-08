@@ -88,9 +88,9 @@ class CategoriaController extends Controller
     )]
     public function show($id)
     {
-        Gate::authorize('view', Categoria::class);
-        $categoria = Categoria::findOrFail($id);
-        return new CategoriaResource($categoria);
+    $categoria = Categoria::findOrFail($id);
+    Gate::authorize('view', $categoria);
+    return new CategoriaResource($categoria);
     }
 
     #[OA\Put(
