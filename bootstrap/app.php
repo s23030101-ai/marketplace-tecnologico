@@ -19,7 +19,9 @@ return Application::configure(basePath: dirname(__DIR__))
             'role_or_permission' => \Spatie\Permission\Middleware\RoleOrPermissionMiddleware::class,
         ]);
 
-        $middleware->redirectGuestsTo(fn () => null);          // <-- NUEVO
+        $middleware->redirectGuestsTo(fn () => null);  
+        
+        $middleware->trustProxies(at: '*');// <-- NUEVO
 
         $middleware->validateCsrfTokens(except: [
             'api/*',
