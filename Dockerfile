@@ -19,4 +19,4 @@ RUN composer install --no-dev --optimize-autoloader --no-interaction \
 
 EXPOSE 80
 
-CMD ["sh", "-c", "php artisan migrate --force --seed && apache2-foreground"]
+CMD ["sh", "-c", "touch database/database.sqlite && chown -R www-data:www-data database && php artisan migrate --force --seed && apache2-foreground"]
