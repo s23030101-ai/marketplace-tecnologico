@@ -10,10 +10,9 @@ use OpenApi\Attributes as OA;
     description: "Documentación interactiva de la API RESTful con autenticación Sanctum y RBAC para el ITSCH."
 )]
 #[OA\Server(
-    url: "http://127.0.0.1:8000]",
-    description: "Servidor de Producción Railway"
+    url: "/",
+    description: "Servidor actual"
 )]
-
 #[OA\SecurityScheme(
     securityScheme: "sanctum",
     type: "http",
